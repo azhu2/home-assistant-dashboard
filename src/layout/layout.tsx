@@ -108,7 +108,7 @@ export const Layout = (props: Props) => {
                             {getTile(NeedleGauge, 'sensor.uck_g2_plus_cpu_temperature', { tileOptions: { name: 'Temp', formatter: formatter.WithPrecision(1) }, tileProps: { min: 35, max: 65 } })}
                             {getTile(HistoryGauge, 'sensor.udr_port_2_tx', { tileOptions: { name: 'Download', formatter: formatter.WithPrecision(2) }, tileProps: { setBaselineToZero: true } })}
                             {getTile(HistoryGauge, 'sensor.udr_port_2_rx', { tileOptions: { name: 'Upload', formatter: formatter.WithPrecision(2) }, tileProps: { setBaselineToZero: true } })}
-                            {getTile(Gauge, 'sensor.unifi_oldest_recording', { tileOptions: {name: true, formatter: formatter.AbbreviateDuration }})}
+                            {getTile(Gauge, 'sensor.unifi_oldest_recording', { tileOptions: {name: 'Oldest Rec', formatter: formatter.AbbreviateDuration }})}
                         </Room>
                         <Room title='NAS'>
                             {getTile(PercentGauge, 'sensor.synology_nas_cpu_utilization_total', { tileOptions: { name: 'CPU', formatter: formatter.WithPrecision(1) } })}
@@ -119,8 +119,8 @@ export const Layout = (props: Props) => {
                             {getTile(HistoryGauge, 'sensor.synology_nas_upload_throughput', { tileOptions: { name: 'Upload', formatter: formatter.WithPrecision(2) }, tileProps: { setBaselineToZero: true } })}
                         </Room>
                         <Room title='DNS'>
-                            {getTile(PercentGauge, 'sensor.adguard_home_dns_queries_blocked_ratio', { tileOptions: { name: 'Blocked Ratio' } })}
-                            {getTile(NeedleGauge, 'sensor.adguard_home_average_processing_speed', { tileOptions: { name: 'Latency (24h)' }, tileProps: { min: 0, max: 100 } })}
+                            {getTile(PercentGauge, 'sensor.adguard_home_dns_queries_blocked_ratio', { tileOptions: { name: 'Blocked Ratio', formatter: formatter.WithPrecision(2) } })}
+                            {getTile(NeedleGauge, 'sensor.adguard_home_average_processing_speed', { tileOptions: { name: 'Latency (24h)', formatter: formatter.WithPrecision(1) }, tileProps: { min: 0, max: 100 } })}
                             {getTile(Switch, 'switch.adguard_home_protection', { tileOptions: { name: 'Active', icon: { name: 'protect', color: '#55aa55' }, secondaryIcons: [{ name: 'delete-shield', filled: true, color: '#ff0000' }] }, tileProps: { onClick: { domain: 'script', action: 'adguard_home_off_30_min' } } })}
                         </Room>
                         <Room title='PC'>
