@@ -148,7 +148,7 @@ export const Layout = (props: Props) => {
                                     <Graph yAxisGridIncrement={5} xAxisGridIncrement={4 * time.Hour} numBuckets={288}
                                         series={[
                                             ...getThermostatTargetSeries('climate.downstairs_ac_ha'),
-                                            { label: 'Downstairs', entityID: new haEntity.EntityID('sensor.bedroom_alpstuga_temperature') },
+                                            { label: 'Downstairs', entityID: new haEntity.EntityID('sensor.downstairs_alpstuga_temperature') },
                                         ]}
                                         annotations={[
                                             { label: 'Heating', entityID: new haEntity.EntityID('binary_sensor.downstairs_ac_heating') },
