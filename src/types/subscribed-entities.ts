@@ -146,4 +146,7 @@ export const subscribedEntities: Set<string> = new Set([
     'sensor.office_alpstuga_humidity',
     'sensor.office_alpstuga_temperature',
     'sensor.office_alpstuga_pm2_5',
+    'sensor.office_temperature_normalized',
+    'sensor.downstairs_temperature_normalized',
+    'sensor.bedroom_temperature_normalized',
 ]);

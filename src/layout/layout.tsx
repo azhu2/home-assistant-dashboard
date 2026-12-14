@@ -148,7 +148,7 @@ export const Layout = (props: Props) => {
                                     <Graph yAxisGridIncrement={5} xAxisGridIncrement={4 * time.Hour} numBuckets={288}
                                         series={[
                                             ...getThermostatTargetSeries('climate.downstairs_ac_ha'),
-                                            { label: 'Downstairs', entityID: new haEntity.EntityID('sensor.downstairs_alpstuga_temperature') },
+                                            { label: 'Downstairs', entityID: new haEntity.EntityID('sensor.downstairs_temperature_normalized') },
                                         ]}
                                         annotations={[
                                             { label: 'Heating', entityID: new haEntity.EntityID('binary_sensor.downstairs_ac_heating') },
@@ -171,7 +171,7 @@ export const Layout = (props: Props) => {
                                     <Graph yAxisGridIncrement={5} xAxisGridIncrement={4 * time.Hour} numBuckets={288}
                                         series={[
                                             ...getThermostatTargetSeries('climate.office_ac_ha'),
-                                            { label: 'Office', entityID: new haEntity.EntityID('sensor.office_alpstuga_temperature') },
+                                            { label: 'Office', entityID: new haEntity.EntityID('sensor.office_temperature_normalized') },
                                         ]}
                                         annotations={[
                                             { label: 'Heating', entityID: new haEntity.EntityID('binary_sensor.office_ac_heating') },
@@ -194,7 +194,7 @@ export const Layout = (props: Props) => {
                                     <Graph yAxisGridIncrement={5} xAxisGridIncrement={4 * time.Hour} numBuckets={288}
                                         series={[
                                             ...getThermostatTargetSeries('climate.bedroom_ac_ha'),
-                                            { label: 'Bedroom', entityID: new haEntity.EntityID('sensor.bedroom_alpstuga_temperature') },
+                                            { label: 'Bedroom', entityID: new haEntity.EntityID('sensor.bedroom_temperature_normalized') },
                                         ]}
                                         annotations={[
                                             { label: 'Heating', entityID: new haEntity.EntityID('binary_sensor.bedroom_ac_heating') },
