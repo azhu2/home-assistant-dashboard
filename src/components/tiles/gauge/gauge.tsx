@@ -58,6 +58,8 @@ export class Gauge extends Component<Props, State> implements tile.MappableProps
     }
 
     renderHelper(background?: ReactElement) {
+        const formatted = this.props.formatter(this.props.state);
+        const unit = formatted.unit ?? this.props.unit;
         return (
             <div className='gauge' id={this.props.entityID.getCanonicalized()}>
                 <div className='background'>
@@ -70,8 +72,8 @@ export class Gauge extends Component<Props, State> implements tile.MappableProps
                 }
                 {/* extra div so superscript works with flexbox used to vertical-center values */}
                 <div className='value-container'>
-                    <span className='value'>{this.props.formatter(this.props.state)}</span>
-                    {this.props.unit && <span className='unit'>{this.props.unit || ''}</span>}
+                    <span className='value'>{formatted.value}</span>
+                    {unit && <span className='unit'>{unit}</span>}
                 </div>
             </div>
         );

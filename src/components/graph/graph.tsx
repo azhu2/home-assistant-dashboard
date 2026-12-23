@@ -27,6 +27,7 @@ type GraphProps = {
     showLegend?: boolean;
     series: SeriesProps[];
     annotations?: AnnotationProps[];
+    formatter?: formatter.Formatter<number>;
 }
 
 export function Graph(props: GraphProps) {
@@ -124,6 +125,7 @@ export function Graph(props: GraphProps) {
         setSeries(updatedSeries);
     };
 
+    const legendFormatter = props.formatter ?? formatter.WithPrecision(1);
     const buildLegend = (): ReactElement => {
         return <div className='legend'>
             {Object.entries(
@@ -153,7 +155,7 @@ export function Graph(props: GraphProps) {
                         onClick={onClick(data.entityID)}
                     >
                         <div className={`legend-label label-${label.toLowerCase().replaceAll(' ', '_')}`}>{label}</div>
-                        <div className='legend-value'>{formatter.WithPrecision(1)(parseFloat(data.value))}</div>
+                        <div className='legend-value'>{legendFormatter(parseFloat(data.value)).value}</div>
                     </div>
                 ))
             }
@@ -176,6 +178,7 @@ export function Graph(props: GraphProps) {
                             showLabels: true,
                             xAxisGridIncrement: props.xAxisGridIncrement,
                             yAxisGridIncrement: props.yAxisGridIncrement,
+                            formatter: props.formatter,
                         })}
             </div>
             {props.showLegend && buildLegend()}

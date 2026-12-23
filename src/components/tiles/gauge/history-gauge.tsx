@@ -42,7 +42,12 @@ export class HistoryGauge extends Gauge {
             // TODO Customizable how many buckets
             const series = graph.buildHistoryGraphSeries(this.props.entityID.getCanonicalized(), this.state.history);
             series.filled = true;
-            const history = graph.buildHistoryGraph([series], [], { numBuckets: 100, setBaselineToZero: this.props.setBaselineToZero, showLabels: true });
+            const history = graph.buildHistoryGraph([series], [], {
+                numBuckets: 100,
+                setBaselineToZero: this.props.setBaselineToZero,
+                showLabels: true,
+                formatter: this.props.formatter
+            });
             return this.renderHelper(
                 <div className='history-gauge'>
                     {history}

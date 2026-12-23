@@ -1,6 +1,7 @@
 import React, { ReactElement } from 'react';
+import * as time from '../../common/time/time';
+import * as formatter from '../../types/formatter';
 import * as haEntity from '../../types/ha-entity';
-import * as time from '../../common/time/time'
 import './graph.css';
 
 type SeriesOptions = {
@@ -12,6 +13,7 @@ export type GraphOptions = SeriesOptions & {
     xAxisGridIncrement?: time.Duration;
     yAxisGridIncrement?: number;
     setBaselineToZero?: boolean;
+    formatter?: formatter.Formatter<number>;
 }
 
 // TODO Dynamic time ranges
@@ -90,8 +92,15 @@ export const buildHistoryGraph = (series: SeriesData[], annotations: AnnotationD
         , {} as { [key: string]: { label: string, seriesID: string, paths: string[], focused?: boolean, filled?: boolean } }
     ));
 
+    const formatLabel = (val: number) => {
+        if (!options.formatter) return Math.round(val);
+        const out = options.formatter(val);
+        const num = out.numericValue ?? Number(out.value);
+        return Number.isFinite(num) ? Math.round(num) : Math.round(val);
+    };
+
     return <>
-        {options?.showLabels && <div className='graph-label max'>{Math.round(overall.max)}</div>}
+        {options?.showLabels && <div className='graph-label max'>{formatLabel(overall.max)}</div>}
         <svg
             // Set viewbox based on data and let viewport resize
             viewBox={`0 ${baseline} ${options.numBuckets - 1} ${overall.max - baseline}`}
@@ -154,7 +163,7 @@ export const buildHistoryGraph = (series: SeriesData[], annotations: AnnotationD
                     };
                 })}
         </svg>
-        {options?.showLabels && <div className='graph-label min'>{Math.round(baseline)}</div>}
+        {options?.showLabels && <div className='graph-label min'>{formatLabel(baseline)}</div>}
     </>;
 }
 

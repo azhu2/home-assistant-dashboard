@@ -134,8 +134,8 @@ export const Layout = (props: Props) => {
                             {getTile(PercentGauge, 'sensor.desktop_402nh5i_motherboard_fan_3_control', { tileOptions: { name: 'Bottom Intake' } })}
                             {getTile(PercentGauge, 'sensor.desktop_402nh5i_motherboard_fan_4_control', { tileOptions: { name: 'Rear Exhaust' } })}
                             {getTile(PercentGauge, 'sensor.desktop_402nh5i_gpu_gpu_fan_1_control', { tileOptions: { name: 'GPU Fan' } })}
-                            {getTile(HistoryGauge, 'sensor.desktop_402nh5i_wi_fi_download_speed_throughput_mbps', { tileOptions: { name: 'Download', formatter: formatter.WithPrecision(2) }, tileProps: { setBaselineToZero: true } })}
-                            {getTile(HistoryGauge, 'sensor.desktop_402nh5i_wi_fi_upload_speed_throughput_mbps', { tileOptions: { name: 'Upload', formatter: formatter.WithPrecision(2) }, tileProps: { setBaselineToZero: true } })}
+                            {getTile(HistoryGauge, 'sensor.desktop_402nh5i_wi_fi_download_speed_throughput', { tileOptions: { name: 'Download', formatter: formatter.Pipe(formatter.KiBToMbit, formatter.WithPrecision(2)) }, tileProps: { setBaselineToZero: true } })}
+                            {getTile(HistoryGauge, 'sensor.desktop_402nh5i_wi_fi_upload_speed_throughput', { tileOptions: { name: 'Upload', formatter: formatter.Pipe(formatter.KiBToMbit, formatter.WithPrecision(2)) }, tileProps: { setBaselineToZero: true } })}
                         </Room>
                     </Section>
                 </div>

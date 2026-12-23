@@ -65,9 +65,9 @@ const Tire = (p: TireProps) => (
             fill={statusColor(p.pressure, p.targetPressure).rgbString(true)}
         >
             <title>
-                {formatter.WithPrecision(1)(p.pressure)}
+                {formatter.WithPrecision(1)(p.pressure).value}
                 /
-                {formatter.WithPrecision(1)(p.targetPressure)}
+                {formatter.WithPrecision(1)(p.targetPressure).value}
             </title>
         </rect>
     </>
