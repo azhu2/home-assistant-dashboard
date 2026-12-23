@@ -151,8 +151,8 @@ export const Layout = (props: Props) => {
                                             { label: 'Downstairs', entityID: new haEntity.EntityID('sensor.downstairs_temperature_normalized') },
                                         ]}
                                         annotations={[
-                                            { label: 'Heating', entityID: new haEntity.EntityID('binary_sensor.downstairs_ac_heating') },
-                                            { label: 'Cooling', entityID: new haEntity.EntityID('binary_sensor.downstairs_ac_cooling') },
+                                            { label: 'Heating', entityID: new haEntity.EntityID('switch.downstairs_heat_toggle') },
+                                            { label: 'Cooling', entityID: new haEntity.EntityID('switch.downstairs_ac_toggle') },
                                         ]}
                                     />
                                 </div>
@@ -174,8 +174,8 @@ export const Layout = (props: Props) => {
                                             { label: 'Office', entityID: new haEntity.EntityID('sensor.office_temperature_normalized') },
                                         ]}
                                         annotations={[
-                                            { label: 'Heating', entityID: new haEntity.EntityID('binary_sensor.office_ac_heating') },
-                                            { label: 'Cooling', entityID: new haEntity.EntityID('binary_sensor.office_ac_cooling') },
+                                            { label: 'Heating', entityID: new haEntity.EntityID('switch.office_heat_toggle') },
+                                            { label: 'Cooling', entityID: new haEntity.EntityID('switch.office_ac_toggle') },
                                         ]}
                                     />
                                 </div>
@@ -197,8 +197,8 @@ export const Layout = (props: Props) => {
                                             { label: 'Bedroom', entityID: new haEntity.EntityID('sensor.bedroom_temperature_normalized') },
                                         ]}
                                         annotations={[
-                                            { label: 'Heating', entityID: new haEntity.EntityID('binary_sensor.bedroom_ac_heating') },
-                                            { label: 'Cooling', entityID: new haEntity.EntityID('binary_sensor.bedroom_ac_cooling') },
+                                            { label: 'Heating', entityID: new haEntity.EntityID('switch.bedroom_heat_toggle') },
+                                            { label: 'Cooling', entityID: new haEntity.EntityID('switch.bedroom_ac_toggle') },
                                         ]}
                                     />
                                 </div>
